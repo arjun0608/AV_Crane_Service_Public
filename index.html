@@ -716,6 +716,10 @@
       .invoice-table .right {
         text-align: right;
       }
+      .invoice-ending {
+        break-inside: avoid-page;
+        page-break-inside: avoid;
+      }
       .invoice-bottom {
         display: grid;
         grid-template-columns: 1fr 280px;
@@ -1389,6 +1393,10 @@
         font-size: 8.5px;
         line-height: 1.6;
         white-space: pre-line;
+      }
+      .quote-pdf-ending {
+        break-inside: avoid-page;
+        page-break-inside: avoid;
       }
       .quote-pdf-footer {
         display: flex;
@@ -2419,33 +2427,35 @@
 
           <div class="quote-pdf-note" id="pqAdditionalNote"></div>
 
-          <div class="quote-pdf-footer">
-            <div class="quote-pdf-thanks">
-              <strong>Thank you for your business!</strong>
-              We appreciate your trust in A.V. Crane Service.<br /><br />
-              Yours faithfully,<br />
-              For A.V. CRANE SERVICE
+          <div class="quote-pdf-ending">
+            <div class="quote-pdf-footer">
+              <div class="quote-pdf-thanks">
+                <strong>Thank you for your business!</strong>
+                We appreciate your trust in A.V. Crane Service.<br /><br />
+                Yours faithfully,<br />
+                For A.V. CRANE SERVICE
+              </div>
+              <div class="quote-pdf-signature">
+                <img
+                  src="Sign_and_Stamp.png"
+                  alt="Authorized Signature"
+                  style="
+                    display: block;
+                    width: 145px;
+                    height: 65px;
+                    object-fit: contain;
+                    margin: 0 0 6px auto;
+                  "
+                />
+                Authorized Signatory
+                <small>A.V. CRANE SERVICE</small>
+              </div>
             </div>
-            <div class="quote-pdf-signature">
-              <img
-                src="Sign_and_Stamp.png"
-                alt="Authorized Signature"
-                style="
-                  display: block;
-                  width: 145px;
-                  height: 65px;
-                  object-fit: contain;
-                  margin: 0 0 6px auto;
-                "
-              />
-              Authorized Signatory
-              <small>A.V. CRANE SERVICE</small>
-            </div>
-          </div>
 
-          <div class="quote-pdf-bottom">
-            A.V. CRANE SERVICE &nbsp; | &nbsp; CRANE RENTAL &amp; TRANSPORTATION
-            SERVICES
+            <div class="quote-pdf-bottom">
+              A.V. CRANE SERVICE &nbsp; | &nbsp; CRANE RENTAL &amp;
+              TRANSPORTATION SERVICES
+            </div>
           </div>
         </div>
 
@@ -2508,57 +2518,63 @@
             <tbody id="pRows"></tbody>
           </table>
 
-          <div class="invoice-bottom">
-            <div class="invoice-thanks">
-              <h3>Thank you for your business!</h3>
-              <p id="pNotes" style="margin-top: 10px; font-weight: 500"></p>
-              <div class="invoice-crane-logo-container">
-                <img
-                  src="ace_crane_hd_transparent.png"
-                  alt="Crane Equipment"
-                  class="invoice-crane-logo"
-                />
+          <div class="invoice-ending">
+            <div class="invoice-bottom">
+              <div class="invoice-thanks">
+                <h3>Thank you for your business!</h3>
+                <p id="pNotes" style="margin-top: 10px; font-weight: 500"></p>
+                <div class="invoice-crane-logo-container">
+                  <img
+                    src="ace_crane_hd_transparent.png"
+                    alt="Crane Equipment"
+                    class="invoice-crane-logo"
+                  />
+                </div>
+                <p>We appreciate your trust in our crane services.</p>
               </div>
-              <p>We appreciate your trust in our crane services.</p>
+              <div class="invoice-totals">
+                <div>
+                  <span>Total Work Hours</span><strong id="pHours">0</strong>
+                </div>
+                <div><span>Day Work</span><strong id="pDay">₹0</strong></div>
+                <div>
+                  <span>Night Work</span><strong id="pNight">₹0</strong>
+                </div>
+                <div>
+                  <span>Custom Weight Work</span
+                  ><strong id="pCustomAmount">₹0</strong>
+                </div>
+                <div>
+                  <span>Total Work Amount</span><strong id="pGross">₹0</strong>
+                </div>
+                <div>
+                  <span>Discount</span><strong id="pDiscount">₹0</strong>
+                </div>
+                <div class="advance">
+                  <span>Advance Paid</span><strong id="pAdvance">₹0</strong>
+                </div>
+                <div class="balance">
+                  <span>Balance Due</span><strong id="pBalance">₹0</strong>
+                </div>
+              </div>
             </div>
-            <div class="invoice-totals">
-              <div>
-                <span>Total Work Hours</span><strong id="pHours">0</strong>
-              </div>
-              <div><span>Day Work</span><strong id="pDay">₹0</strong></div>
-              <div><span>Night Work</span><strong id="pNight">₹0</strong></div>
-              <div>
-                <span>Custom Weight Work</span
-                ><strong id="pCustomAmount">₹0</strong>
-              </div>
-              <div>
-                <span>Total Work Amount</span><strong id="pGross">₹0</strong>
-              </div>
-              <div><span>Discount</span><strong id="pDiscount">₹0</strong></div>
-              <div class="advance">
-                <span>Advance Paid</span><strong id="pAdvance">₹0</strong>
-              </div>
-              <div class="balance">
-                <span>Balance Due</span><strong id="pBalance">₹0</strong>
-              </div>
-            </div>
-          </div>
 
-          <div class="invoice-footer">
-            <div>Payment due as agreed. Terms & Conditions apply.</div>
-            <div class="signature">
-              <img
-                src="Sign_and_Stamp.png"
-                alt="Authorized Signature"
-                style="
-                  display: block;
-                  width: 145px;
-                  height: 65px;
-                  object-fit: contain;
-                  margin: 0 auto 6px;
-                "
-              />
-              Authorized Signatory
+            <div class="invoice-footer">
+              <div>Payment due as agreed. Terms & Conditions apply.</div>
+              <div class="signature">
+                <img
+                  src="Sign_and_Stamp.png"
+                  alt="Authorized Signature"
+                  style="
+                    display: block;
+                    width: 145px;
+                    height: 65px;
+                    object-fit: contain;
+                    margin: 0 auto 6px;
+                  "
+                />
+                Authorized Signatory
+              </div>
             </div>
           </div>
         </div>
@@ -2916,7 +2932,30 @@
           document.getElementById("balance").textContent;
       }
 
-      function printBill() {
+      async function waitForPrintImages(container) {
+        const images = [...container.querySelectorAll("img")];
+        await Promise.all(
+          images.map(async (img) => {
+            if (!img.complete) {
+              await new Promise((resolve) => {
+                const finish = () => resolve();
+                img.addEventListener("load", finish, { once: true });
+                img.addEventListener("error", finish, { once: true });
+                setTimeout(finish, 5000);
+              });
+            }
+            if (img.complete && img.naturalWidth > 0 && img.decode) {
+              try {
+                await img.decode();
+              } catch (error) {
+                // Continue printing if the browser cannot decode an image.
+              }
+            }
+          }),
+        );
+      }
+
+      async function printBill() {
         const client = document.getElementById("client");
         const invoiceNumber = document.getElementById("invoice");
         const billingMonth = document.getElementById("month");
@@ -2974,6 +3013,7 @@
 
         calculate();
         prepareInvoice();
+        await waitForPrintImages(document.getElementById("printInvoice"));
         window.print();
       }
       window.addEventListener("beforeprint", prepareInvoice);
@@ -3217,7 +3257,7 @@
         if (paise) words += " and " + indianNumberWords(paise) + " Paise";
         document.getElementById("pqWords").textContent = words + " Only.";
       }
-      function printQuotation() {
+      async function printQuotation() {
         for (const [id, message] of [
           ["quoteNumber", "Please enter the quotation number."],
           ["quoteDate", "Please select the quotation date."],
@@ -3261,6 +3301,7 @@
         }
         prepareQuotation();
         document.body.classList.add("printing-quotation");
+        await waitForPrintImages(document.getElementById("printQuotation"));
         window.print();
       }
       function resetQuotation() {
